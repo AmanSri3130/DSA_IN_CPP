@@ -2,21 +2,18 @@
 #include <vector>
 using namespace std;
 
-vector<int> findarrayintersection(vector<int> &arr1, int n, vector<int> &arr2, int m) {
-    int i = 0, j = 0;
+vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
+    size_t i = 0, j = 0;
     vector<int> ans;
-    
-    // Assuming both arrays are sorted
-    while (i < n && j < m) {
-        if (arr1[i] == arr2[j]) {
-            ans.push_back(arr1[i]);
+
+    while (i < nums1.size() && j < nums2.size()) {
+        if (nums1[i] == nums2[j]) {
+            ans.push_back(nums1[i]);
             i++;
             j++;
-        }
-        else if (arr1[i] < arr2[j]) {
+        } else if (nums1[i] < nums2[j]) {
             i++;
-        }
-        else {
+        } else {
             j++;
         }
     }
@@ -24,12 +21,10 @@ vector<int> findarrayintersection(vector<int> &arr1, int n, vector<int> &arr2, i
 }
 
 int main() {
-    vector<int> arr1 = {1, 2, 3, 4, 5, 4};
-    vector<int> arr2 = {3, 4, 5, 6};
-    int n = arr1.size();
-    int m = arr2.size();
+    vector<int> nums1 = {1, 2, 3, 4, 5};
+    vector<int> nums2 = {3, 4, 5, 6};
 
-    vector<int> result = findarrayintersection(arr1, n, arr2, m);
+    vector<int> result = intersection(nums1, nums2);
 
     cout << "Intersection elements: ";
     for (int num : result) {
@@ -39,3 +34,4 @@ int main() {
 
     return 0;
 }
+
